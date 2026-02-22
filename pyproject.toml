@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "attackgraph"
+version = "0.1.0"
+description = "Attack graph construction from network topology and vulnerability scan data, with MITRE ATT&CK mapping and risk scoring."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "Corey Wade", email = "corey@example.com" },
+]
+keywords = ["security", "attack-graph", "vulnerability", "mitre-attack", "risk-scoring"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "networkx>=3.0",
+    "numpy>=1.24",
+    "click>=8.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+attackgraph = "attackgraph.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/cwccie/attackgraph"
+Repository = "https://github.com/cwccie/attackgraph"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--tb=short -q"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/attackgraph"]
